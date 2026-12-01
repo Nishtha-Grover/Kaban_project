@@ -16,3 +16,7 @@ logs/
 
 dist/
 .netlify/
+FE/node_modules/
+FE/dist/
+CE1/node_modules/
+CE2/node_modules/
