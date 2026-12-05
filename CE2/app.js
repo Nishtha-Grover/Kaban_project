@@ -1,5 +1,5 @@
 import express from 'express';
-import { databaseReady } from './database.js';
+import { getHealth } from './controllers/healthController.js';
 import { authRouter } from './routes/auth.js';
 import { tasksRouter } from './routes/tasks.js';
 import { attachmentsRouter } from './routes/attachments.js';
@@ -12,11 +12,7 @@ export function createApp({ serveFrontend = true, attachmentLimit = 10 * 1024 * 
     app.disable('x-powered-by');
     app.use(express.json({ limit: '100kb', inflate: false }));
 
-    app.get('/api/health', (req, res) => {
-        res.set('Cache-Control', 'no-store').json({
-            status: 'ok', service: 'FlowForge API', database: databaseReady() ? 'connected' : 'not-connected'
-        });
-    });
+    app.get('/api/health', getHealth);
 
     app.use('/api/auth', authRouter);
     app.use('/api/studio', studioRouter);
