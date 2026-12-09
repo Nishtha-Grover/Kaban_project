@@ -7,7 +7,7 @@ async function fixture() {
     let writes = 0, failReads = 0, lost = false, reject = false;
     let updateAttempts = 0, updateFailure = null, lostUpdate = false;
     const tasks = [];
-    const module = new SourceTextModule(await readFile(new URL('../js/state.js', import.meta.url), 'utf8'));
+    const module = new SourceTextModule(await readFile(new URL('../CE1/js/state.js', import.meta.url), 'utf8'));
     await module.link(async name => {
         const exports = name === './graph.js' ? { computeLockStates: () => ({}) }
             : name === './auth.js' ? { getWorkspaceIdentity: () => 'owner' }

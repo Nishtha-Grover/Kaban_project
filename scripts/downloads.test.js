@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Writable } from 'node:stream';
-import { loadDownload, downloadStream, createDownloadHandler } from '../server/services/downloads.js';
+import { loadDownload, downloadStream, createDownloadHandler } from '../CE2/services/downloads.js';
 
 const owner = 'a'.repeat(24), taskId = 'b'.repeat(24), attachmentId = 'c'.repeat(24);
 function fixture() {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApiFixture } from './helpers/apiFixture.js';
-import { loadDatabaseTasks, createDatabaseTask, updateDatabaseTask, deleteDatabaseTask } from '../js/taskApi.js';
+import { loadDatabaseTasks, createDatabaseTask, updateDatabaseTask, deleteDatabaseTask } from '../CE1/js/taskApi.js';
 
 test('task client uses authenticated API and preserves optimistic concurrency', { timeout: 90000 }, async t => {
     const fixture = await startApiFixture();

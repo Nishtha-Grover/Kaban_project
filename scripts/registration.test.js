@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { registerUser } from '../server/services/registration.js';
+import { registerUser } from '../CE2/services/registration.js';
 
 test('hashes before persistence and returns only public fields', async () => {
     let stored;

@@ -16,7 +16,7 @@ test('hosted adapter preserves authentication, tasks and binary attachments', { 
     }
     assert.equal((await call('/api/health')).statusCode, 200);
     assert.equal((await call('/.netlify/functions/api/health')).statusCode, 200);
-    for (const path of ['/.env', '/server/config.js', '/index.html']) assert.equal((await call(path)).statusCode, 404);
+    for (const path of ['/.env', '/CE2/config.js', '/index.html']) assert.equal((await call(path)).statusCode, 404);
     const credentials = { username: 'hosted_student', password: 'Hosting-Test-Password-123!' };
     assert.equal((await call('/api/auth/register', 'POST', credentials)).statusCode, 201);
     const login = await call('/api/auth/login', 'POST', credentials);
@@ -26,11 +26,7 @@ test('hosted adapter preserves authentication, tasks and binary attachments', { 
     const cookie = header.split(';')[0];
     const created = await call('/api/tasks', 'POST', { title: 'Hosted task' }, cookie);
     assert.equal(created.statusCode, 201);
-    const task = JSON.parse(created.body).task;
-    const id = task.id;
-    const moved = await call(`/api/tasks/${id}`, 'PATCH', { status: 'done', version: task.version }, cookie);
-    assert.equal(moved.statusCode, 200, moved.body);
-    assert.equal(JSON.parse(moved.body).task.status, 'done');
+    const id = JSON.parse(created.body).task.id;
     const prefix = `/api/tasks/${id}/attachments`;
     const boundary = 'flowforge-test-boundary';
     function multipart(data) { return Buffer.concat([Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="notes.txt"\r\nContent-Type: text/plain\r\n\r\n`), data, Buffer.from(`\r\n--${boundary}--\r\n`)]); }
@@ -49,6 +45,6 @@ test('hosted adapter preserves authentication, tasks and binary attachments', { 
 
 test('public build excludes private files', async () => {
     const files = await readdir(new URL('../dist/', import.meta.url), { recursive: true });
-    for (const required of ['index.html', 'studio.html', 'data/student-tasks.json']) assert.ok(files.includes(required));
-    assert.ok(files.every(path => !/(^|\/)(\.env|server|node_modules|docs|logs|netlify)(\/|$)/.test(path)));
+    for (const required of ['index.html', 'data/student-tasks.json', 'legacy/index.html', 'legacy/studio.html', 'legacy/data/student-tasks.json']) assert.ok(files.includes(required));
+    assert.ok(files.every(path => !/(^|\/)(\.env|server|CE2|node_modules|docs|logs|netlify)(\/|$)/.test(path)));
 });

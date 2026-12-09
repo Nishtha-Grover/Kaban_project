@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runWorkspaceTransaction } from '../server/services/transactions.js';
-import { User } from '../server/models/User.js';
+import { runWorkspaceTransaction } from '../CE2/services/transactions.js';
+import { User } from '../CE2/models/User.js';
 
 function fixture() {
     const events = [];

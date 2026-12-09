@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exploreDocuments, relationshipOptions } from '../server/services/explorer.js';
+import { exploreDocuments, relationshipOptions } from '../CE2/services/explorer.js';
 
 function fixture(rows) {
     const populated = [], query = {};

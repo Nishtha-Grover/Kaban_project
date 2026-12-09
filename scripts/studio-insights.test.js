@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { taskInsightsPipeline, studioInsights } from '../server/services/studioInsights.js';
+import { taskInsightsPipeline, studioInsights } from '../CE2/services/studioInsights.js';
 const owner = 'a'.repeat(24);
 function fixture(rows, installed = []) {
     return { aggregate(pipeline) {

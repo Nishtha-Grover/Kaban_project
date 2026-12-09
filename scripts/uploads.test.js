@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
-import { parseUpload } from '../server/routes/attachments.js';
-import { saveUpload } from '../server/services/uploads.js';
-import { MAX_ATTACHMENT_BYTES } from '../server/models/Attachment.js';
+import { parseUpload } from '../CE2/routes/attachments.js';
+import { saveUpload } from '../CE2/services/uploads.js';
+import { MAX_ATTACHMENT_BYTES } from '../CE2/models/Attachment.js';
 
 const owner = 'a'.repeat(24), taskId = 'b'.repeat(24);
 const file = { originalname: 'notes.txt', mimetype: 'text/plain', buffer: Buffer.from('Notes') };

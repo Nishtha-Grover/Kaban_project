@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { SourceTextModule } from 'node:vm';
 import { JSDOM } from 'jsdom';
 import { startApiFixture } from './helpers/apiFixture.js';
-import { Attachment } from '../server/models/Attachment.js';
-import { AttachmentBlob } from '../server/models/AttachmentBlob.js';
+import { Attachment } from '../CE2/models/Attachment.js';
+import { AttachmentBlob } from '../CE2/models/AttachmentBlob.js';
 
 async function until(predicate) {
     const end = Date.now() + 10000;
@@ -17,8 +17,8 @@ async function until(predicate) {
 }
 test('board forms and controls save to the real database', { timeout: 90000 }, async t => {
     const fixture = await startApiFixture();
-    const dom = new JSDOM(await readFile(new URL('../board.html', import.meta.url), 'utf8'), {
-        url: fixture.baseUrl + '/board.html', runScripts: 'outside-only', pretendToBeVisual: true
+    const dom = new JSDOM(await readFile(new URL('../CE1/board.html', import.meta.url), 'utf8'), {
+        url: fixture.baseUrl + '/legacy/board.html', runScripts: 'outside-only', pretendToBeVisual: true
     });
     t.after(async () => { dom.window.close(); await fixture.close(); });
     const { window } = dom, document = window.document;
@@ -43,7 +43,7 @@ test('board forms and controls save to the real database', { timeout: 90000 }, a
         for (const value of response.headers.getSetCookie()) dom.cookieJar.setCookieSync(value, url);
         return response;
     };
-    const context = dom.getInternalVMContext(), cache = new Map(), root = new URL('../js/', import.meta.url);
+    const context = dom.getInternalVMContext(), cache = new Map(), root = new URL('../CE1/js/', import.meta.url);
     async function moduleAt(url) {
         if (!cache.has(url.href)) cache.set(url.href, new SourceTextModule(await readFile(url, 'utf8'), { context, identifier: url.href }));
         return cache.get(url.href);

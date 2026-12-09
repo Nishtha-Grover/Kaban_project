@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import bcrypt from 'bcrypt';
-import { loginUser } from '../server/services/login.js';
-import { issueSession, verifySession, cookieOptions, setSessionCookie, clearSessionCookie } from '../server/services/session.js';
+import { loginUser } from '../CE2/services/login.js';
+import { issueSession, verifySession, cookieOptions, setSessionCookie, clearSessionCookie } from '../CE2/services/session.js';
 
 const id = '507f1f77bcf86cd799439011';
 const secret = 'test-only-secret-'.repeat(4);

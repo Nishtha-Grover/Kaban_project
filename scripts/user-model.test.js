@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { User } from '../server/models/User.js';
+import { User } from '../CE2/models/User.js';
 
 // Format-only fixture. No password is hashed or authenticated by these tests.
 const passwordHash = '$2b$12$' + 'a'.repeat(53);

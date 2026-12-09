@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateUpload, validateUploadMetadata } from '../server/services/uploadValidation.js';
-import { MAX_ATTACHMENT_BYTES } from '../server/models/Attachment.js';
-import { saveUpload } from '../server/services/uploads.js';
+import { validateUpload, validateUploadMetadata } from '../CE2/services/uploadValidation.js';
+import { MAX_ATTACHMENT_BYTES } from '../CE2/models/Attachment.js';
+import { saveUpload } from '../CE2/services/uploads.js';
 
 const file = (name, mime, content) => ({ originalname: name, mimetype: mime,
     buffer: Buffer.isBuffer(content) ? content : Buffer.from(content) });

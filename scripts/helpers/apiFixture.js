@@ -5,8 +5,8 @@ import { createServer } from 'node:net';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import mongoose from 'mongoose';
-import { createApp } from '../../server/app.js';
-import { connectDatabase, disconnectDatabase } from '../../server/database.js';
+import { createApp } from '../../CE2/app.js';
+import { connectDatabase, disconnectDatabase } from '../../CE2/database.js';
 
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function freePort() {

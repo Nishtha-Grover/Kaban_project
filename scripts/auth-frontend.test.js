@@ -22,7 +22,7 @@ test('frontend authentication uses server cookies without storing credentials', 
     };
     window.localStorage.setItem('flowforge-board-student', 'legacy board preserved');
     window.localStorage.setItem('kanban-session', 'student');
-    const module = new SourceTextModule(await readFile(new URL('../js/auth.js', import.meta.url), 'utf8'), { context: dom.getInternalVMContext() });
+    const module = new SourceTextModule(await readFile(new URL('../CE1/js/auth.js', import.meta.url), 'utf8'), { context: dom.getInternalVMContext() });
     await module.link(() => assert.fail('unexpected import')); await module.evaluate();
     const auth = module.namespace;
     assert.equal(await auth.refreshSession(), null); // A forged/legacy local session is ignored.
@@ -42,7 +42,7 @@ test('frontend authentication uses server cookies without storing credentials', 
     assert.equal((await auth.loginUser('student', password)).success, true);
     await window.fetch('/api/auth/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
     assert.equal(await auth.refreshSession(), null);
-    const validator = new SourceTextModule(await readFile(new URL('../js/formValidation.js', import.meta.url), 'utf8'), { context: dom.getInternalVMContext() });
+    const validator = new SourceTextModule(await readFile(new URL('../CE1/js/formValidation.js', import.meta.url), 'utf8'), { context: dom.getInternalVMContext() });
     await validator.link(() => assert.fail('unexpected import')); await validator.evaluate();
     const validate = validator.namespace.validateAuthValues;
     assert.ok(validate({ username: 'bad name', password: 'abc', confirmPassword: 'abc' }, true).username);

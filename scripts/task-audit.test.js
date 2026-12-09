@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mutateTaskWithAudit } from '../server/services/taskAudit.js';
-import { runWorkspaceTransaction } from '../server/services/transactions.js';
+import { mutateTaskWithAudit } from '../CE2/services/taskAudit.js';
+import { runWorkspaceTransaction } from '../CE2/services/transactions.js';
 
 const id = 'a'.repeat(24);
 function fixture() {

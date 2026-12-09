@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequireAuth, readSessionCookie } from '../server/middleware/auth.js';
-import { requireOwnedDocument } from '../server/middleware/owner.js';
-import { issueSession } from '../server/services/session.js';
+import { createRequireAuth, readSessionCookie } from '../CE2/middleware/auth.js';
+import { requireOwnedDocument } from '../CE2/middleware/owner.js';
+import { issueSession } from '../CE2/services/session.js';
 
 const id = '507f1f77bcf86cd799439011';
 const otherId = '507f1f77bcf86cd799439012';

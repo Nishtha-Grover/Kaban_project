@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { seedDemo, exportWorkspace, EXPORT_LIMIT } from '../server/services/studioData.js';
-import { User } from '../server/models/User.js';
+import { seedDemo, exportWorkspace, EXPORT_LIMIT } from '../CE2/services/studioData.js';
+import { User } from '../CE2/models/User.js';
 
 test('seeding adds a dependency diamond using generated IDs in order', async () => {
     const inputs = [];

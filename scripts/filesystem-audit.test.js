@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createFilesystemAudit } from '../server/services/filesystemAudit.js';
-import { runWorkspaceTransaction } from '../server/services/transactions.js';
+import { createFilesystemAudit } from '../CE2/services/filesystemAudit.js';
+import { runWorkspaceTransaction } from '../CE2/services/transactions.js';
 
 const record = { _id: 'activity1', owner: 'owner', task: 'task', action: 'create',
     createdAt: new Date('2026-01-01'), message: 'Private title', password: 'secret' };

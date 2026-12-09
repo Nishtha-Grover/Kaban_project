@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { enforcePrerequisites } from '../server/services/prerequisites.js';
+import { enforcePrerequisites } from '../CE2/services/prerequisites.js';
 const owner = 'owner';
 const task = { _id: 'task', status: 'todo', dependsOn: ['first', 'second'] };
 

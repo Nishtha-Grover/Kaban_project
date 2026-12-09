@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApiFixture } from './helpers/apiFixture.js';
-import { Task } from '../server/models/Task.js';
-import { Activity } from '../server/models/Activity.js';
-import { Attachment, MAX_ATTACHMENT_BYTES } from '../server/models/Attachment.js';
-import { AttachmentBlob } from '../server/models/AttachmentBlob.js';
-import { runWorkspaceTransaction } from '../server/services/transactions.js';
-import { saveUpload } from '../server/services/uploads.js';
+import { Task } from '../CE2/models/Task.js';
+import { Activity } from '../CE2/models/Activity.js';
+import { Attachment, MAX_ATTACHMENT_BYTES } from '../CE2/models/Attachment.js';
+import { AttachmentBlob } from '../CE2/models/AttachmentBlob.js';
+import { runWorkspaceTransaction } from '../CE2/services/transactions.js';
+import { saveUpload } from '../CE2/services/uploads.js';
 
 test('live dependency and upload integration', { timeout: 90000 }, async t => {
     const fixture = await startApiFixture(); t.after(() => fixture.close());

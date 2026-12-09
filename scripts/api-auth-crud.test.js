@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import bcrypt from 'bcrypt';
 import { startApiFixture } from './helpers/apiFixture.js';
-import { User } from '../server/models/User.js';
-import { Activity } from '../server/models/Activity.js';
-import { Task } from '../server/models/Task.js';
+import { User } from '../CE2/models/User.js';
+import { Activity } from '../CE2/models/Activity.js';
+import { Task } from '../CE2/models/Task.js';
 
 test('live authentication and CRUD APIs on an isolated MongoDB replica set', { timeout: 90000 }, async t => {
     const fixture = await startApiFixture();

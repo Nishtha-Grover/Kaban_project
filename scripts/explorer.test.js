@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exploreDocuments } from '../server/services/explorer.js';
+import { exploreDocuments } from '../CE2/services/explorer.js';
 
 function model(expectedFilter) {
     const calls = {};

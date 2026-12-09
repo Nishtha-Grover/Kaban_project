@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { Task } from '../server/models/Task.js';
+import { Task } from '../CE2/models/Task.js';
 
 const owner = new mongoose.Types.ObjectId();
 const make = overrides => new Task({ owner, title: '  Finish assignment  ', ...overrides });

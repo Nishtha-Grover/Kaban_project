@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Task } from '../server/models/Task.js';
-import { updateTask, deleteTask } from '../server/services/tasks.js';
+import { Task } from '../CE2/models/Task.js';
+import { updateTask, deleteTask } from '../CE2/services/tasks.js';
 const owner = '507f1f77bcf86cd799439011';
 const id = '507f1f77bcf86cd799439012';
 function fixture() {

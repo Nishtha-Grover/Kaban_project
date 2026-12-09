@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateDependencyGraph } from '../server/services/dependencies.js';
-import { updateTask } from '../server/services/tasks.js';
-import { Task } from '../server/models/Task.js';
+import { validateDependencyGraph } from '../CE2/services/dependencies.js';
+import { updateTask } from '../CE2/services/tasks.js';
+import { Task } from '../CE2/models/Task.js';
 const a = '507f1f77bcf86cd799439011', b = '507f1f77bcf86cd799439012';
 test('rejects self, indirect cycles, duplicates and unavailable references', () => {
     const rows = [{_id:a,dependsOn:[]},{_id:b,dependsOn:[a]}];

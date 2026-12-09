@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { Activity } from '../server/models/Activity.js';
-import { Attachment, MAX_ATTACHMENT_BYTES } from '../server/models/Attachment.js';
+import { Activity } from '../CE2/models/Activity.js';
+import { Attachment, MAX_ATTACHMENT_BYTES } from '../CE2/models/Attachment.js';
 
 const owner = new mongoose.Types.ObjectId();
 const task = new mongoose.Types.ObjectId();

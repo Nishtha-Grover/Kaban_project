@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createTask, listTasks } from '../server/services/tasks.js';
+import { createTask, listTasks } from '../CE2/services/tasks.js';
 
 const owner = '507f1f77bcf86cd799439011';
 const prerequisite = '507f1f77bcf86cd799439012';

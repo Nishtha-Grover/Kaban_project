@@ -8,7 +8,7 @@ function filesIn(directory) {
         return entry.isDirectory() ? filesIn(path) : path.endsWith('.js') ? [path] : [];
     });
 }
-const files = ['js', 'server', 'scripts'].flatMap(filesIn);
+const files = ['CE1/js', 'CE1/api', 'CE2', 'scripts'].flatMap(filesIn);
 for (const file of files) {
     const result = spawnSync(process.execPath, ['--check', file], { stdio: 'inherit' });
     if (result.error || result.status !== 0) process.exit(1);

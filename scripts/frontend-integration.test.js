@@ -22,8 +22,8 @@ test('Studio DOM interacts with the real isolated API', { timeout: 90000 }, asyn
     const { baseUrl, request } = fixture;
     const password = 'Frontend-Integration-Password-123!';
     assert.equal((await request('/api/auth/register', { method: 'POST', body: { username: 'ui_student', password } })).status, 201);
-    const html = await (await fetch(baseUrl + '/studio.html')).text();
-    dom = new JSDOM(html, { url: baseUrl + '/studio.html', runScripts: 'outside-only', pretendToBeVisual: true });
+    const html = await (await fetch(baseUrl + '/legacy/studio.html')).text();
+    dom = new JSDOM(html, { url: baseUrl + '/legacy/studio.html', runScripts: 'outside-only', pretendToBeVisual: true });
     const { window } = dom, document = window.document;
     const $ = id => document.getElementById(id);
     let offline = false, exportedBlob, downloadedName;
@@ -44,7 +44,7 @@ test('Studio DOM interacts with the real isolated API', { timeout: 90000 }, asyn
     window.URL.revokeObjectURL = () => {};
     window.HTMLAnchorElement.prototype.click = function () { downloadedName = this.download; };
     const context = dom.getInternalVMContext(), modules = new Map();
-    const root = new URL('../js/', import.meta.url);
+    const root = new URL('../CE1/js/', import.meta.url);
     async function moduleAt(url) {
         if (!url.href.startsWith(root.href)) throw new Error('Unexpected frontend import');
         if (!modules.has(url.href)) modules.set(url.href, new SourceTextModule(await readFile(fileURLToPath(url), 'utf8'), { context, identifier: url.href }));

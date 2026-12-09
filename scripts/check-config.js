@@ -1,4 +1,4 @@
-import { readConfig } from '../server/config.js';
+import { readConfig } from '../CE2/config.js';
 try {
     const config = readConfig();
     console.log(`Configuration valid: ${config.mode}, ${config.host}:${config.port}.`);

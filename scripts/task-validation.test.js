@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createTask, updateTask } from '../server/services/tasks.js';
-import { Task } from '../server/models/Task.js';
+import { createTask, updateTask } from '../CE2/services/tasks.js';
+import { Task } from '../CE2/models/Task.js';
 const owner = '507f1f77bcf86cd799439011';
 const id = '507f1f77bcf86cd799439012';
 
