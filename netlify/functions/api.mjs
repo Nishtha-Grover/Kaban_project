@@ -1,7 +1,7 @@
 import serverless from 'serverless-http';
-import { createApp } from '../../server/app.js';
-import { connectDatabase, databaseReady } from '../../server/database.js';
-import { readConfig } from '../../server/config.js';
+import { createApp } from '../../CE2/app.js';
+import { connectDatabase, databaseReady } from '../../CE2/database.js';
+import { readConfig } from '../../CE2/config.js';
 
 const respond = serverless(createApp({ serveFrontend: false, attachmentLimit: 3 * 1024 * 1024 }), {
     binary: ['application/octet-stream']
