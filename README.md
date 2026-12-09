@@ -1,22 +1,20 @@
 # FlowForge — Smart College Task & Dependency Manager
 
-FlowForge is one college project spanning both evaluations: a Vanilla HTML/CSS/JavaScript workspace extended with Node.js, Express and MongoDB.
+FlowForge is organized into three evaluation folders:
 
-### Opening from VS Code
-
-VS Code's **Go Live** button opens the published FlowForge website in your browser. Live Server serves static files only, so the project redirects its pages to the hosted app where login, tasks and Database Studio can reach the MongoDB API. To preview changes to your local files with the full backend, configure a private `.env`, run `npm ci` and `npm run dev`, then open `http://127.0.0.1:3000/`. Do not upload `.env` or put credentials in source control.
+- **`CE1/`** — Continuous Evaluation 1: Vanilla HTML, CSS, JavaScript frontend + API data storage modules ([CE1/README.md](CE1/README.md)). Served at `/legacy/`.
+- **`CE2/`** — Continuous Evaluation 2: Express 5 + MongoDB MVC backend (`models/`, `controllers/`, `routes/`, `views/`, `middleware/`, `services/`) ([CE2/README.md](CE2/README.md)).
+- **`FE/`** — React + Vite + Tailwind CSS frontend conversion of CE1 with Sunday Pop redesign and 4 productivity features ([FE/README.md](FE/README.md)). Served at `/`.
 
 ## Current setup and assessment
 
+- [React Frontend Guide](docs/react-frontend.md)
 - [Setup and MongoDB Atlas](docs/setup-atlas.md)
 - [Evaluation 2 syllabus mapping and demo guide](docs/evaluation-2-assessment.md)
 - [Live integration test evidence](docs/api-integration-tests.md)
 - [Database Studio](docs/database-studio.md) and [Postman collection guide](docs/postman.md)
 
-Use Node 26 (tested with 26.5), run `npm ci`, configure `.env` following the setup
-guide, and run `npm run dev`. Open http://127.0.0.1:3000/ or
-http://127.0.0.1:3000/studio.html. Keep that terminal running and use another tab
-for Git commands. Do not use the old static preview for backend features.
+Use Node 22+, run `npm ci && npm run client:install && npm run client:build`, configure `.env` following the setup guide, and run `npm run dev`. Open http://127.0.0.1:3000/ (React app) or http://127.0.0.1:3000/legacy/ (CE1 vanilla workspace). Keep that terminal running and use another tab for Git commands. Do not use the old static preview for backend features.
 
 **Current integration boundary:** signup/login, board tasks and recent activity
 use the authenticated MongoDB APIs shared with Database Studio. Create/edit/move/
